@@ -1,0 +1,125 @@
+# AI Daily ingestion sources.
+#
+# Edit this file, then run `uv run ai-daily sources sync` to apply it to the database.
+# Sources are matched by slug. Removing a source here does NOT delete it from the
+# database: set `active = false` instead, so its articles keep their provenance.
+#
+# Fields:
+#   slug          unique id, lowercase-with-dashes (never change it once synced)
+#   name          shown to reviewers and readers as the source name
+#   type          rss | blog | arxiv   (newsletter | api | other have no connector yet)
+#   feed_url      RSS/Atom feed (required for rss, blog, arxiv)
+#   homepage_url  optional
+#   active        false = kept but not fetched
+#   [sources.options]  optional:
+#     max_items       new articles per run (default INGEST_MAX_ITEMS_PER_SOURCE)
+#     lookback_hours  ignore older entries (default INGEST_LOOKBACK_HOURS)
+#     extract         false = don't fetch article pages; use the feed's own text
+#
+# Every feed below was checked to respond with a valid feed on 2026-12-20.
+
+# --- AI labs and company blogs ----------------------------------------------
+
+[[sources]]
+slug = "openai-news"
+name = "OpenAI"
+type = "blog"
+homepage_url = "https://openai.com/news/"
+feed_url = "https://openai.com/news/rss.xml"
+
+[[sources]]
+slug = "google-deepmind-blog"
+name = "Google DeepMind"
+type = "blog"
+homepage_url = "https://deepmind.google/discover/blog/"
+feed_url = "https://deepmind.google/blog/rss.xml"
+
+[[sources]]
+slug = "google-research-blog"
+name = "Google Research"
+type = "blog"
+homepage_url = "https://research.google/blog/"
+feed_url = "https://research.google/blog/rss/"
+
+[[sources]]
+slug = "hugging-face-blog"
+name = "Hugging Face"
+type = "blog"
+homepage_url = "https://huggingface.co/blog"
+feed_url = "https://huggingface.co/blog/feed.xml"
+
+[[sources]]
+slug = "microsoft-research-blog"
+name = "Microsoft Research"
+type = "blog"
+homepage_url = "https://www.microsoft.com/en-us/research/blog/"
+feed_url = "https://www.microsoft.com/en-us/research/feed/"
+
+[[sources]]
+slug = "nvidia-blog"
+name = "NVIDIA"
+type = "blog"
+homepage_url = "https://blogs.nvidia.com/"
+feed_url = "https://blogs.nvidia.com/feed/"
+
+[[sources]]
+slug = "bair-blog"
+name = "Berkeley AI Research"
+type = "blog"
+homepage_url = "https://bair.berkeley.edu/blog/"
+feed_url = "https://bair.berkeley.edu/blog/feed.xml"
+
+# Mostly hands-on tutorials rather than news; enable if wanted.
+[[sources]]
+slug = "aws-machine-learning-blog"
+name = "AWS Machine Learning Blog"
+type = "blog"
+homepage_url = "https://aws.amazon.com/blogs/machine-learning/"
+feed_url = "https://aws.amazon.com/blogs/machine-learning/feed/"
+active = false
+
+# --- Technology news (AI sections) -------------------------------------------
+
+[[sources]]
+slug = "techcrunch-ai"
+name = "TechCrunch"
+type = "rss"
+homepage_url = "https://techcrunch.com/category/artificial-intelligence/"
+feed_url = "https://techcrunch.com/category/artificial-intelligence/feed/"
+
+[[sources]]
+slug = "the-verge-ai"
+name = "The Verge"
+type = "rss"
+homepage_url = "https://www.theverge.com/ai-artificial-intelligence"
+feed_url = "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"
+
+[[sources]]
+slug = "mit-technology-review-ai"
+name = "MIT Technology Review"
+type = "rss"
+homepage_url = "https://www.technologyreview.com/topic/artificial-intelligence/"
+feed_url = "https://www.technologyreview.com/topic/artificial-intelligence/feed"
+
+[[sources]]
+slug = "ars-technica-ai"
+name = "Ars Technica"
+type = "rss"
+homepage_url = "https://arstechnica.com/ai/"
+feed_url = "https://arstechnica.com/ai/feed/"
+
+# --- Research papers ---------------------------------------------------------
+
+# Hundreds of papers per weekday: enable once clustering and ranking can cope.
+[[sources]]
+slug = "arxiv-cs-ai"
+name = "arXiv cs.AI"
+type = "arxiv"
+homepage_url = "https://arxiv.org/list/cs.AI/recent"
+feed_url = "https://rss.arxiv.org/rss/cs.AI"
+active = false
+
+[sources.options]
+max_items = 20
+# The listing already contains each paper's abstract.
+extract = false

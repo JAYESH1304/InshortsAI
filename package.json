@@ -1,0 +1,19 @@
+{
+  "name": "ai-daily",
+  "private": true,
+  "description": "Repo-level tooling only (Supabase CLI). The web app lives in web/, the pipeline in pipeline/.",
+  "scripts": {
+    "db:start": "supabase start",
+    "db:stop": "supabase stop",
+    "db:status": "supabase status",
+    "db:reset": "supabase db reset",
+    "db:test": "supabase test db",
+    "db:new": "supabase migration new",
+    "db:types": "supabase gen types typescript --schema public > web/src/types/database.ts && prettier --write web/src/types/database.ts",
+    "db:push": "supabase db push --remote"
+  },
+  "devDependencies": {
+    "prettier": "^3.6.0",
+    "supabase": "3.7.0"
+  }
+}

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:media="http://search.yahoo.com/mrss/" xmlns:dc="http://purl.org/dc/elements/1.1/">
+<channel>
+  <title>Example Lab Blog</title>
+  <link>https://lab.example.com/</link>
+  <language>en-US</language>
+  <item>
+    <title>Example Lab releases &lt;b&gt;Model Z&lt;/b&gt;</title>
+    <link>https://lab.example.com/blog/model-z?utm_source=rss&amp;utm_medium=feed</link>
+    <guid>lab-model-z</guid>
+    <pubDate>Fri, 18 Dec 2026 10:00:00 +0200</pubDate>
+    <dc:creator>Jane Example</dc:creator>
+    <description>&lt;p&gt;Model Z is &lt;em&gt;faster&lt;/em&gt;.&lt;/p&gt;&lt;p&gt;Read more.&lt;/p&gt;</description>
+    <media:content url="/images/model-z.png" medium="image" />
+  </item>
+  <item>
+    <title>A post with the full text in the feed</title>
+    <link>/blog/full-text-post</link>
+    <pubDate>Thu, 17 Dec 2026 09:00:00 GMT</pubDate>
+    <description>Short teaser.</description>
+    <content:encoded><![CDATA[<p>This post carries its whole body in the feed. It describes an evaluation of agent frameworks across twelve tasks, with detailed notes on failure modes, costs and the caveats the authors raise about benchmark contamination and reproducibility.</p><p>Second paragraph with more detail.</p>]]></content:encoded>
+  </item>
+  <item>
+    <title>An old post</title>
+    <link>https://lab.example.com/blog/old</link>
+    <pubDate>Mon, 01 Jun 2026 09:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>No link, so it is skipped</title>
+  </item>
+</channel>
+</rss>
