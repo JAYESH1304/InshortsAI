@@ -169,7 +169,7 @@ def test_generates_a_validated_draft_with_provenance(world):
     assert draft["suggested_categories"] == ["models-benchmarks", "research"]
     assert draft["suggested_tags"] == ["lab", "model-z"]
     assert draft["importance_score"] == 7
-    assert draft["model_name"] == "fake-llm" and draft["prompt_version"] == "draft-v2"
+    assert draft["model_name"] == "fake-llm" and draft["prompt_version"] == "draft-v3"
     arts = [arts[0], arts[2], arts[1]]  # primary, then with text, then thin
     assert draft["input_article_ids"] == [a["id"] for a in arts]
     assert draft["sources"] == [

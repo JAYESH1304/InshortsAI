@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr | None = None
     groq_base_url: str = "https://api.groq.com/openai/v1"
     # Prompt template version (generate/prompts.py). Recorded on every draft.
-    llm_prompt_version: str = "draft-v2"
+    llm_prompt_version: str = "draft-v3"
     llm_temperature: float = Field(0.2, ge=0, le=2)
     # Includes the model's hidden reasoning for reasoning models such as gpt-oss.
     llm_max_output_tokens: int = Field(2500, ge=256, le=32_000)

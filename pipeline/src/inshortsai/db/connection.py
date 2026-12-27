@@ -38,6 +38,8 @@ def connect(
             "DATABASE_URL is not set. Copy pipeline/.env.example to pipeline/.env and set it "
             "(local Supabase: postgresql://postgres:postgres@127.0.0.1:54322/postgres)."
         )
+    _check_url_syntax(url)
+    is_local = any(h in url for h in ("@127.0.0.1", "@localhost"))
     try:
         conn = psycopg.connect(
             url,
@@ -51,7 +53,12 @@ def connect(
     except psycopg.OperationalError as exc:
         raise DatabaseConnectionError(
             f"Could not connect to the database: {exc}".strip()
-            + "\nIs Supabase running? Locally, check with `npx supabase status`."
+            + (
+                "\nIs Supabase running? Locally, check with `npx supabase status`."
+                if is_local
+                else "\nCheck DATABASE_URL in pipeline/.env (Supabase → Connect → Session pooler)"
+                " and that the project isn't paused."
+            )
         ) from exc
     try:
         yield conn
@@ -79,3 +86,27 @@ def check_database(conn: Connection) -> dict[str, object]:
         else None
     )
     return result
+
+
+def _check_url_syntax(url: str) -> None:
+    """Catch a password with URL special characters before it is misread as a host name.
+
+    Never puts any part of the URL in the message: it would include the password.
+    """
+    if "://" not in url:
+        return  # key=value connection string: nothing to check
+    rest = url.split("://", 1)[1]
+    authority = rest.split("/", 1)[0].split("?", 1)[0].split("#", 1)[0]
+    credentials = authority.rsplit("@", 1)[0] if "@" in authority else ""
+    if ":[" in credentials and credentials.endswith("]"):
+        raise DatabaseConfigError(
+            "DATABASE_URL still has the square brackets from Supabase's [YOUR-PASSWORD] "
+            "placeholder around the password. Remove the [ and ]."
+        )
+    if rest.count("@") > 1 or ("@" in rest and "@" not in authority):
+        raise DatabaseConfigError(
+            "The password in DATABASE_URL contains a character that breaks the URL "
+            "(@ / : # ? or %). Either reset the database password to letters and digits only "
+            "(Supabase → Project Settings → Database), or write those characters encoded: "
+            "@ as %40, / as %2F, : as %3A, # as %23, ? as %3F, % as %25."
+        )

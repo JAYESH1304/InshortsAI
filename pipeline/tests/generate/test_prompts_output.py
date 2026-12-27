@@ -102,6 +102,22 @@ def test_prompt_registry():
     assert v2.system.replace("InshortsAI", "AI Daily") == DRAFT_V1.system
     assert v2.summary_words == DRAFT_V1.summary_words
     assert v2.expanded_words == DRAFT_V1.expanded_words
+
+
+def test_v3_adds_the_editorial_rules_and_keeps_the_rest():
+    v3 = get_prompt("draft-v3")
+    text = system_message(v3)
+    for rule in ("reportedly", "says its model", "central argument", "primary category"):
+        assert rule in text
+    # Same lengths, so the validator treats v3 drafts exactly like v2 ones.
+    v2 = get_prompt("draft-v2")
+    assert (v3.summary_words, v3.expanded_words, v3.headline_max_chars) == (
+        v2.summary_words,
+        v2.expanded_words,
+        v2.headline_max_chars,
+    )
+    # v2 is unchanged (drafts made with it keep an exact record).
+    assert "reportedly" not in v2.system
     with pytest.raises(ValueError, match="Unknown LLM_PROMPT_VERSION 'draft-v9'"):
         get_prompt("draft-v9")
 

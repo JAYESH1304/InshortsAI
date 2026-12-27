@@ -203,6 +203,12 @@ draft records the version that wrote it. **Changing the model** only needs `LLM_
 without strict JSON-schema support, set `LLM_JSON_MODE=json_object`. For a model without
 reasoning controls, clear `LLM_REASONING_EFFORT`.
 
+| Version | What changed |
+|---|---|
+| `draft-v1` | First version |
+| `draft-v2` | Same, with the app renamed to InshortsAI |
+| `draft-v3` (default) | Keeps the sources' certainty ("reportedly", "says", attributed claims); leads analysis and opinion pieces with the author's central argument; stricter primary-category rules (`big-tech` only for stories about the company itself) |
+
 | Code | Purpose |
 |---|---|
 | `generate/llm.py` | `LLMClient` interface; Groq client (httpx): structured output, retries, pacing |
@@ -210,3 +216,9 @@ reasoning controls, clear `LLM_REASONING_EFFORT`.
 | `generate/output.py` | Validation and normalisation of the model's JSON |
 | `generate/store.py` | SQL: eligible clusters, claims, input articles, saving drafts |
 | `generate/runner.py` | Orchestration, feedback retries, job tracking, dry run |
+
+
+uv run inshortsai sources sync         # once: loads the news sources into the hosted database
+uv run inshortsai ingest               # fetch articles
+uv run inshortsai cluster              # group them into stories
+uv run inshortsai generate --limit 15  # Groq writes drafts
