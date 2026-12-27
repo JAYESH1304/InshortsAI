@@ -3,6 +3,7 @@
 import { redirect } from "next/navigation";
 
 import { authErrorMessage } from "@/lib/auth/errors";
+import { EMAIL_OFF_MESSAGE, emailAuthEnabled } from "@/lib/auth/email-auth";
 import { safeNextPath } from "@/lib/auth/paths";
 import type { FormState } from "@/lib/forms";
 import { logError, logWarn, str, validationError } from "@/lib/server-forms";
@@ -25,7 +26,11 @@ export async function login(_prev: FormState, formData: FormData): Promise<FormS
     }
     return {
       status: "error",
-      message: authErrorMessage(error),
+      // With emails off there is no link to wait for: an admin confirms the account.
+      message:
+        error.code === "email_not_confirmed" && !emailAuthEnabled
+          ? "This account isn't activated yet. Ask the InshortsAI team to activate it."
+          : authErrorMessage(error),
       values: { email },
       flags: error.code === "email_not_confirmed" ? { needsConfirmation: true } : undefined,
     };
@@ -62,6 +67,13 @@ export async function signup(_prev: FormState, formData: FormData): Promise<Form
   // Email confirmation disabled: the user is signed in straight away.
   if (data.session) redirect(`/onboarding?next=${encodeURIComponent(returnTo)}`);
 
+  // Supabase still wants a confirmation, but this app sends no emails: the two
+  // settings disagree (see lib/auth/email-auth.ts).
+  if (!emailAuthEnabled) {
+    logError("signup_needs_email_but_email_is_off", {});
+    return { status: "error", message: EMAIL_OFF_MESSAGE, values };
+  }
+
   // Confirmation required. Supabase deliberately returns the same response
   // whether or not the email is already registered, so we can't leak that either.
   return {
@@ -75,6 +87,7 @@ export async function resendConfirmation(
   _prev: FormState,
   formData: FormData,
 ): Promise<FormState> {
+  if (!emailAuthEnabled) return { status: "error", message: EMAIL_OFF_MESSAGE };
   const parsed = emailOnlySchema.safeParse({ email: str(formData, "email") });
   if (!parsed.success) return { status: "error", message: "Enter a valid email address." };
 
@@ -97,6 +110,7 @@ export async function requestPasswordReset(
   formData: FormData,
 ): Promise<FormState> {
   const email = str(formData, "email");
+  if (!emailAuthEnabled) return { status: "error", message: EMAIL_OFF_MESSAGE, values: { email } };
   const parsed = emailOnlySchema.safeParse({ email });
   if (!parsed.success) return validationError(parsed.error, { email });
 

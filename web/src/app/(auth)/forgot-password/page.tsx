@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { notFound } from "next/navigation";
+
+import { emailAuthEnabled } from "@/lib/auth/email-auth";
 
 import { ForgotPasswordForm } from "./forgot-password-form";
 
-export const metadata: Metadata = { title: "Reset password · AI Daily" };
+export const metadata: Metadata = { title: "Reset password · InshortsAI" };
 
 export default function ForgotPasswordPage() {
+  // Needs email; see lib/auth/email-auth.ts.
+  if (!emailAuthEnabled) notFound();
+
   return (
     <div className="flex flex-col gap-6">
       <div>

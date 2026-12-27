@@ -4,8 +4,8 @@ from pathlib import Path
 import httpx
 import pytest
 
-from ai_daily.config import Settings
-from ai_daily.ingest.http import HttpFetcher
+from inshortsai.config import Settings
+from inshortsai.ingest.http import HttpFetcher
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
@@ -18,7 +18,7 @@ def fixture_bytes(name: str) -> bytes:
 def settings() -> Settings:
     return Settings(
         _env_file=None,
-        http_user_agent="AIDailyBot/test",
+        http_user_agent="InshortsAIBot/test",
         ingest_host_delay_seconds=0,
         ingest_max_retries=2,
     )

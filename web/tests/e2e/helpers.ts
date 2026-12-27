@@ -2,12 +2,19 @@ import { expect, type Page } from "@playwright/test";
 
 export const PASSWORD = "Testing123";
 
+/**
+ * Whether this run tests the email flows. Set by playwright.config.ts from
+ * NEXT_PUBLIC_EMAIL_AUTH; "on" also needs enable_confirmations = true in
+ * supabase/config.jsonc (then restart Supabase).
+ */
+export const emailAuthOn = process.env.NEXT_PUBLIC_EMAIL_AUTH === "on";
+
 export function uniqueEmail(tag: string) {
   return `e2e-${tag}-${Date.now()}-${Math.random().toString(36).slice(2, 8)}@example.com`;
 }
 
 /** Create a user directly (email already confirmed) via the local Auth admin API. */
-export async function createConfirmedUser(opts: { email?: string; name?: string } = {}) {
+export async function createConfirmedUser(opts: { email?: string; name?: string; unconfirmed?: boolean } = {}) {
   const email = opts.email ?? uniqueEmail("user");
   const key = process.env.E2E_SUPABASE_SERVICE_ROLE_KEY!;
   const res = await fetch(`${process.env.E2E_SUPABASE_URL}/auth/v1/admin/users`, {
@@ -16,7 +23,7 @@ export async function createConfirmedUser(opts: { email?: string; name?: string 
     body: JSON.stringify({
       email,
       password: PASSWORD,
-      email_confirm: true,
+      email_confirm: !opts.unconfirmed,
       user_metadata: { display_name: opts.name ?? "Test User" },
     }),
   });

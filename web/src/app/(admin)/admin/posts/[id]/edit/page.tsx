@@ -15,7 +15,7 @@ import { StatusToggle } from "../../status-toggle";
 import { DismissNewSources } from "./dismiss-new-sources";
 import { EditPostForm } from "./edit-post-form";
 
-export const metadata: Metadata = { title: "Edit post · AI Daily", robots: { index: false } };
+export const metadata: Metadata = { title: "Edit post · InshortsAI", robots: { index: false } };
 
 export default async function EditPostPage({ params }: PageProps<"/admin/posts/[id]/edit">) {
   const { id } = await params;

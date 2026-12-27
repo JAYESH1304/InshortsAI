@@ -7,9 +7,9 @@ from uuid import UUID
 
 from psycopg.types.json import Jsonb
 
-from ai_daily.db.connection import Connection
-from ai_daily.generate.prompts import Category, SourceArticle
-from ai_daily.ingest.text import truncate
+from inshortsai.db.connection import Connection
+from inshortsai.generate.prompts import Category, SourceArticle
+from inshortsai.ingest.text import truncate
 
 GENERATABLE = ("clustered", "generation_failed")
 

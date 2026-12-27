@@ -1,5 +1,5 @@
 -- =============================================================================
--- AI Daily: user onboarding
+-- InshortsAI: user onboarding
 --
 -- set_my_interests replaces the caller's interests in one transaction and marks
 -- onboarding complete. It is SECURITY INVOKER, so all RLS rules on

@@ -11,9 +11,9 @@ from datetime import timedelta
 
 import pytest
 
-from ai_daily.db import connect
-from ai_daily.db.connection import check_database
-from ai_daily.db.jobs import JobAlreadyRunningError, PipelineJobRepository, track_job
+from inshortsai.db import connect
+from inshortsai.db.connection import check_database
+from inshortsai.db.jobs import JobAlreadyRunningError, PipelineJobRepository, track_job
 
 TEST_DB = os.environ.get("TEST_DATABASE_URL")
 pytestmark = pytest.mark.skipif(not TEST_DB, reason="TEST_DATABASE_URL not set")

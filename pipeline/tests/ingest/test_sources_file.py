@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from ai_daily.ingest.sources import SourcesFileError, load_sources_file
+from inshortsai.ingest.sources import SourcesFileError, load_sources_file
 
 REPO_SOURCES = Path(__file__).parents[2] / "sources.toml"
 

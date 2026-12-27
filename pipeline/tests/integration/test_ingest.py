@@ -12,10 +12,10 @@ import httpx
 import pytest
 from psycopg.types.json import Jsonb
 
-from ai_daily.config import Settings
-from ai_daily.db import connect
-from ai_daily.ingest.http import HttpFetcher
-from ai_daily.ingest.runner import AllSourcesFailedError, IngestOptions, run_ingest
+from inshortsai.config import Settings
+from inshortsai.db import connect
+from inshortsai.ingest.http import HttpFetcher
+from inshortsai.ingest.runner import AllSourcesFailedError, IngestOptions, run_ingest
 from tests.ingest.conftest import fixture_bytes
 
 TEST_DB = os.environ.get("TEST_DATABASE_URL")

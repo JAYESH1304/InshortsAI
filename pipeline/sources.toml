@@ -1,6 +1,6 @@
-# AI Daily ingestion sources.
+# InshortsAI ingestion sources.
 #
-# Edit this file, then run `uv run ai-daily sources sync` to apply it to the database.
+# Edit this file, then run `uv run inshortsai sources sync` to apply it to the database.
 # Sources are matched by slug. Removing a source here does NOT delete it from the
 # database: set `active = false` instead, so its articles keep their provenance.
 #

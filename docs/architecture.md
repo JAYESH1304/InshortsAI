@@ -1,12 +1,12 @@
-# AI Daily: Architecture
+# InshortsAI: Architecture
 
 ## Overview
 
 ```
 ┌──────────── Pipeline 1: aggregation (Python CLI, local → Docker/cron) ────────────┐
-│ ai-daily ingest   → articles                                                       │
-│ ai-daily cluster  → story_clusters + cluster_articles                              │
-│ ai-daily generate → editorial_drafts (pending review)      every run → pipeline_jobs│
+│ inshortsai ingest   → articles                                                       │
+│ inshortsai cluster  → story_clusters + cluster_articles                              │
+│ inshortsai generate → editorial_drafts (pending review)      every run → pipeline_jobs│
 └───────────────┬────────────────────────────────────────────────────────────────────┘
                 │ direct Postgres connection (privileged, server-side only)
                 ▼
@@ -48,6 +48,7 @@ The two pipelines never call each other. The database schema is their only contr
 | 19 | Every privilege of the web roles is granted explicitly, and local Supabase runs with `auto_expose_new_tables: false` | Hosted projects no longer grant access to new tables automatically. Matching that locally makes a missing grant fail in tests, not in production. |
 | 20 | Security headers are static, set in `next.config.ts`. The content policy allows inline scripts instead of using a nonce per request. | Next.js streams page data in inline scripts, and nonces would stop the static page shells from being cached. The app renders no user or publisher HTML, so the extra protection would be small. |
 | 21 | The build fails if the public settings are missing on Vercel, point at localhost, or contain a secret key | `NEXT_PUBLIC_*` values are baked into the browser bundle, so the build is the last safe moment to catch this. |
+| 22 | Auth emails are switched off for the pilot (`NEXT_PUBLIC_EMAIL_AUTH`, Supabase "Confirm email" off). The email flows stay in the code and tests. | Sending email to readers needs a verified domain, which the pilot doesn't have yet. The trade-off: addresses aren't verified, and an admin resets forgotten passwords. |
 
 ## Status lifecycles (see [database.md](database.md))
 

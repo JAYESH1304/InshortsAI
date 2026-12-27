@@ -1,5 +1,5 @@
 -- =============================================================================
--- AI Daily: editorial review functions
+-- InshortsAI: editorial review functions
 --
 -- Approval touches five tables (posts, post_categories, post_sources,
 -- editorial_drafts, story_clusters), so it runs as one function = one

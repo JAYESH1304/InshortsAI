@@ -40,5 +40,7 @@ export default defineConfig({
     timeout: 240_000,
     stdout: "ignore",
     stderr: "pipe",
+    // Same value for the build and the tests (tests/e2e/helpers.ts emailAuthOn).
+    env: { NEXT_PUBLIC_EMAIL_AUTH: process.env.NEXT_PUBLIC_EMAIL_AUTH ?? "off" },
   },
 });

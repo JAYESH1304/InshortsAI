@@ -8,7 +8,7 @@ import { getCategories, getMyInterestIds } from "@/lib/data/interests";
 
 import { saveInterests } from "../actions";
 
-export const metadata: Metadata = { title: "Choose your interests · AI Daily" };
+export const metadata: Metadata = { title: "Choose your interests · InshortsAI" };
 
 export default async function OnboardingPage({ searchParams }: PageProps<"/onboarding">) {
   const user = await requireUser("/onboarding");

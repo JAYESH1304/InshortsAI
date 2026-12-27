@@ -1,7 +1,7 @@
 import pytest
 
-from ai_daily.ingest.text import content_hash, normalize_text, single_line, strip_html, truncate
-from ai_daily.ingest.urls import absolute_url, canonicalize_url, is_http_url
+from inshortsai.ingest.text import content_hash, normalize_text, single_line, strip_html, truncate
+from inshortsai.ingest.urls import absolute_url, canonicalize_url, is_http_url
 
 
 @pytest.mark.parametrize(
@@ -76,7 +76,7 @@ def test_content_hash_ignores_case_and_whitespace():
 
 
 def test_canonical_for_redirects():
-    from ai_daily.ingest.runner import canonical_for
+    from inshortsai.ingest.runner import canonical_for
 
     feed = "https://news.example.com/a/story?utm_source=rss"
     # Same-site redirect (e.g. a moved slug): the final page wins.

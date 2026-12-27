@@ -6,7 +6,7 @@ import { NewsCard } from "@/components/feed/news-card";
 import { requireOnboardedUser } from "@/lib/auth/dal";
 import { getBookmarkedPosts } from "@/lib/feed/queries";
 
-export const metadata: Metadata = { title: "Saved · AI Daily" };
+export const metadata: Metadata = { title: "Saved · InshortsAI" };
 
 export default async function BookmarksPage() {
   await requireOnboardedUser("/bookmarks");

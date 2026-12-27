@@ -1,5 +1,5 @@
 {
-  "name": "ai-daily",
+  "name": "inshortsai",
   "private": true,
   "description": "Repo-level tooling only (Supabase CLI). The web app lives in web/, the pipeline in pipeline/.",
   "scripts": {

@@ -3,8 +3,8 @@ import json
 import httpx
 import pytest
 
-from ai_daily.config import Settings
-from ai_daily.generate.llm import (
+from inshortsai.config import Settings
+from inshortsai.generate.llm import (
     GroqClient,
     LLMConfigError,
     LLMError,

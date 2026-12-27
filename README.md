@@ -1,8 +1,8 @@
-# AI Daily
+# InshortsAI
 
 AI-only news in short, source-backed posts, readable in 5–10 minutes a day.
 
-AI Daily is two independent systems that share one Supabase database:
+InshortsAI is two independent systems that share one Supabase database:
 
 | Part | Folder | What it does |
 |---|---|---|
@@ -57,10 +57,10 @@ npm run dev                 # http://localhost:3000, health check at /api/health
 cd pipeline
 cp .env.example .env        # DATABASE_URL already points at local Supabase
 uv sync
-uv run ai-daily db-check
-uv run ai-daily sources sync && uv run ai-daily ingest   # fetch real articles
-uv run ai-daily cluster     # group them into stories (first run downloads a ~130 MB model)
-uv run ai-daily generate    # drafts for review at /admin/review (needs GROQ_API_KEY)
+uv run inshortsai db-check
+uv run inshortsai sources sync && uv run inshortsai ingest   # fetch real articles
+uv run inshortsai cluster     # group them into stories (first run downloads a ~130 MB model)
+uv run inshortsai generate    # drafts for review at /admin/review (needs GROQ_API_KEY)
 ```
 
 ### Local dev logins
@@ -81,8 +81,10 @@ Supabase: `seed.sql` never runs on the hosted project.
 yourself. Afterwards, log in again with the accounts above.
 
 Supabase Studio (database UI) runs at http://127.0.0.1:54323 while the stack is up.
-Locally, auth emails (signup confirmation, password reset) are not really sent. They
-land in Mailpit at http://127.0.0.1:54324.
+Auth emails (signup confirmation, password reset) are **switched off for now**: signing up logs
+people in straight away. They are turned on with `NEXT_PUBLIC_EMAIL_AUTH=on` plus Supabase's
+"Confirm email" setting; see [docs/deployment.md](docs/deployment.md#turning-auth-emails-on). When
+on, local emails land in Mailpit at http://127.0.0.1:54324.
 
 ## Database commands (repo root)
 

@@ -12,7 +12,7 @@ import { requireAdmin } from "@/lib/auth/dal";
 import { setPostStatus } from "./actions";
 import { StatusToggle } from "./status-toggle";
 
-export const metadata: Metadata = { title: "Posts · AI Daily", robots: { index: false } };
+export const metadata: Metadata = { title: "Posts · InshortsAI", robots: { index: false } };
 
 const FILTERS: { key: AdminPostFilter; label: string }[] = [
   { key: "all", label: "All" },

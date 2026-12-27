@@ -8,7 +8,7 @@ const legacyKey = (role: string) =>
 
 const hosted = {
   VERCEL: "1",
-  VERCEL_PROJECT_PRODUCTION_URL: "ai-daily.vercel.app",
+  VERCEL_PROJECT_PRODUCTION_URL: "inshortsai.vercel.app",
   NEXT_PUBLIC_SUPABASE_URL: "https://abc.supabase.co",
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: "sb_publishable_x",
 };
@@ -54,8 +54,8 @@ test.describe("deployEnvProblems", () => {
 });
 
 test("site URL: explicit setting, then Vercel's domain, then localhost", () => {
-  const vercel = { VERCEL_PROJECT_PRODUCTION_URL: "ai-daily.vercel.app" };
+  const vercel = { VERCEL_PROJECT_PRODUCTION_URL: "inshortsai.vercel.app" };
   expect(getSiteUrl({ ...vercel, NEXT_PUBLIC_SITE_URL: "https://news.example.com/" })).toBe("https://news.example.com");
-  expect(getSiteUrl(vercel)).toBe("https://ai-daily.vercel.app");
+  expect(getSiteUrl(vercel)).toBe("https://inshortsai.vercel.app");
   expect(getSiteUrl({})).toBe("http://localhost:3000");
 });

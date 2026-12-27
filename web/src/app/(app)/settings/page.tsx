@@ -10,7 +10,7 @@ import { getCategories, getMyInterestIds } from "@/lib/data/interests";
 import { saveInterests, signOut } from "../actions";
 import { ProfileForm } from "./profile-form";
 
-export const metadata: Metadata = { title: "Settings · AI Daily" };
+export const metadata: Metadata = { title: "Settings · InshortsAI" };
 
 const NOTICES: Record<string, string> = {
   "password-updated": "Your password has been updated.",

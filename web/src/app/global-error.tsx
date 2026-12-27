@@ -10,7 +10,7 @@ export default function GlobalError({ error, retry }: { error: unknown; retry: (
   return (
     <html lang="en" className="h-full antialiased">
       <body className="flex min-h-full flex-col">
-        <title>Something went wrong | AI Daily</title>
+        <title>Something went wrong | InshortsAI</title>
         <ErrorMessage error={error} retry={retry} />
       </body>
     </html>

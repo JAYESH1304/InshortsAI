@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Daily",
+  title: "InshortsAI",
   description: "Concise, source-backed AI news briefings.",
 };
 

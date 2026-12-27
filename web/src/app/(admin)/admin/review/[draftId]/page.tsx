@@ -23,7 +23,7 @@ import { approveDraft, rejectDraft } from "../actions";
 import { ApproveForm } from "./approve-form";
 import { RejectForm } from "./reject-form";
 
-export const metadata: Metadata = { title: "Review story · AI Daily", robots: { index: false } };
+export const metadata: Metadata = { title: "Review story · InshortsAI", robots: { index: false } };
 
 export default async function ReviewDraftPage({ params }: PageProps<"/admin/review/[draftId]">) {
   const { draftId } = await params;
@@ -251,8 +251,8 @@ function ReviewOutcome({
       <Alert tone="error">
         Generation failed{draft.generation_error ? `: ${draft.generation_error}` : "."}
         <span className="mt-1 block">
-          The next <code className="text-xs">ai-daily generate</code> run retries it automatically (up to its failure
-          limit). To retry now: <code className="break-all text-xs">ai-daily generate -c {clusterId}</code>
+          The next <code className="text-xs">inshortsai generate</code> run retries it automatically (up to its failure
+          limit). To retry now: <code className="break-all text-xs">inshortsai generate -c {clusterId}</code>
         </span>
       </Alert>
     );

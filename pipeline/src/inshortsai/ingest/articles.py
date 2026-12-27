@@ -7,7 +7,7 @@ from uuid import UUID
 
 from psycopg.types.json import Jsonb
 
-from ai_daily.db.connection import Connection
+from inshortsai.db.connection import Connection
 
 
 @dataclass

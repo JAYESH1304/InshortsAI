@@ -1,13 +1,13 @@
 """Connector registry: which connector handles each sources.source_type."""
 
-from ai_daily.ingest.connectors.base import (
+from inshortsai.ingest.connectors.base import (
     Connector,
     ConnectorError,
     FeedItem,
     FetchResult,
     SourceRecord,
 )
-from ai_daily.ingest.connectors.rss import RssConnector
+from inshortsai.ingest.connectors.rss import RssConnector
 
 # 'newsletter', 'api' and 'other' have no connector yet; such sources are skipped
 # with a clear message instead of failing the run.

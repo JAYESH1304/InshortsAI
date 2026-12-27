@@ -33,7 +33,7 @@ export function CardImage({
     return (
       <div
         role="img"
-        aria-label={categoryName ? `${categoryName} illustration` : "AI Daily illustration"}
+        aria-label={categoryName ? `${categoryName} illustration` : "InshortsAI illustration"}
         className={`relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br ${
           GRADIENTS[categorySlug ?? ""] ?? "from-zinc-600 to-zinc-900"
         }`}

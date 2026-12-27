@@ -10,8 +10,8 @@ with warnings.catch_warnings():
     warnings.simplefilter("ignore")
     import trafilatura
 
-from ai_daily.ingest.text import normalize_text, single_line
-from ai_daily.ingest.urls import absolute_url
+from inshortsai.ingest.text import normalize_text, single_line
+from inshortsai.ingest.urls import absolute_url
 
 # Shorter than this is usually a paywall teaser, cookie wall or error page.
 MIN_TEXT_CHARS = 200

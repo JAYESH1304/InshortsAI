@@ -1,4 +1,4 @@
-# web: AI Daily Next.js app
+# web: InshortsAI Next.js app
 
 The user-facing app (feed, auth, bookmarks) and the admin reviewer dashboard.
 See the [root README](../README.md) for setup.
@@ -21,7 +21,11 @@ npm test                          # unit + e2e (local Supabase must be running)
 - `src/lib/auth/dal.ts` (`requireUser`, `requireOnboardedUser`) is the real check,
   called by every protected page and server action.
 - `src/lib/auth/paths.ts` defines public pages and `safeNextPath` (blocks open redirects).
-- Email links go to `/auth/confirm` (token_hash flow), so they work in any browser.
+- Auth emails are off by default (`src/lib/auth/email-auth.ts`, `NEXT_PUBLIC_EMAIL_AUTH`).
+  Signing up logs people in straight away, and "Forgot password?" is hidden; passwords are
+  changed in Settings. When on, email links go to `/auth/confirm` (token_hash flow), so they
+  work in any browser. The email tests only run with `NEXT_PUBLIC_EMAIL_AUTH=on npm test` and
+  Supabase confirmations on.
 - Server Actions live in `src/app/(auth)/actions.ts` and `src/app/(app)/actions.ts`.
 - With Cache Components on, anything reading the session must sit under a
   `<Suspense>` boundary (`loading.tsx`). `lib/supabase/server.ts` calls

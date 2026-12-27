@@ -10,7 +10,7 @@ from datetime import datetime
 from typing import Any, Protocol
 from uuid import UUID
 
-from ai_daily.ingest.http import HttpFetcher
+from inshortsai.ingest.http import HttpFetcher
 
 
 @dataclass(frozen=True)

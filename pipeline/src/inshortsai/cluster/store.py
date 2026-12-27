@@ -7,7 +7,7 @@ from uuid import UUID
 
 from psycopg.types.json import Jsonb
 
-from ai_daily.db.connection import Connection
+from inshortsai.db.connection import Connection
 
 # First-party sources (lab and company blogs, papers) make the best primary source
 # for a story: the cluster takes its headline and the draft leads with it.

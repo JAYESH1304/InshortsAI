@@ -18,9 +18,9 @@ from urllib.robotparser import RobotFileParser
 
 import httpx
 
-from ai_daily.config import Settings
-from ai_daily.ingest.urls import is_http_url
-from ai_daily.log import get_logger
+from inshortsai.config import Settings
+from inshortsai.ingest.urls import is_http_url
+from inshortsai.log import get_logger
 
 log = get_logger(__name__)
 

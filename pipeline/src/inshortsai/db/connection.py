@@ -11,7 +11,7 @@ from contextlib import contextmanager
 import psycopg
 from psycopg.rows import dict_row
 
-from ai_daily.config import Settings, get_settings
+from inshortsai.config import Settings, get_settings
 
 
 class DatabaseConfigError(RuntimeError):
@@ -44,7 +44,7 @@ def connect(
             autocommit=True,
             row_factory=dict_row,
             connect_timeout=10,
-            application_name="ai-daily-pipeline",
+            application_name="inshortsai-pipeline",
             # Supabase's transaction pooler does not support prepared statements.
             prepare_threshold=None,
         )

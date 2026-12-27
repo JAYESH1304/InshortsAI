@@ -9,8 +9,8 @@ from uuid import UUID
 import psycopg
 from psycopg.types.json import Jsonb
 
-from ai_daily.db.connection import Connection
-from ai_daily.log import get_logger
+from inshortsai.db.connection import Connection
+from inshortsai.log import get_logger
 
 JobType = Literal["ingest", "cluster", "generate"]
 

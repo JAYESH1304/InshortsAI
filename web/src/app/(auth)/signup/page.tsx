@@ -5,7 +5,7 @@ import { safeNextPath } from "@/lib/auth/paths";
 
 import { SignupForm } from "./signup-form";
 
-export const metadata: Metadata = { title: "Create account · AI Daily" };
+export const metadata: Metadata = { title: "Create account · InshortsAI" };
 
 export default async function SignupPage({ searchParams }: PageProps<"/signup">) {
   const params = await searchParams;

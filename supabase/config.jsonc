@@ -4,6 +4,8 @@
   // https://supabase.com/docs/guides/local-development/cli/config
   // A string used to distinguish different Supabase projects on the same host. Defaults to the
   // working directory name when running `supabase init`.
+  // Name of the local Docker containers and volumes (from before the rename to InshortsAI).
+  // Changing it starts a new, empty local database, so it stays as it is.
   "project_id": "ai-daily",
 
   "api": {
@@ -262,7 +264,9 @@
       // addresses. If disabled, only the new email is required to confirm.
       "double_confirm_changes": true,
       // If enabled, users need to confirm their email address before signing in.
-      "enable_confirmations": true,
+      // Off while the app has no email domain: signing up logs people in straight away.
+      // Must match NEXT_PUBLIC_EMAIL_AUTH in the web app (web/src/lib/auth/email-auth.ts).
+      "enable_confirmations": false,
       // If enabled, users will need to reauthenticate or have logged in recently to change their password.
       "secure_password_change": false,
       // If enabled, users will need to provide their current password to change their password, unless
@@ -291,11 +295,11 @@
       // in the hosted dashboard (Authentication -> Email Templates).
       "template": {
         "confirmation": {
-          "subject": "Confirm your AI Daily account",
+          "subject": "Confirm your InshortsAI account",
           "content_path": "./supabase/templates/confirmation.html"
         },
         "recovery": {
-          "subject": "Reset your AI Daily password",
+          "subject": "Reset your InshortsAI password",
           "content_path": "./supabase/templates/recovery.html"
         }
       },

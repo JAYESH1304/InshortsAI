@@ -29,8 +29,8 @@ class Settings(BaseSettings):
     # Ingestion (Job 6)
     sources_file: str = "sources.toml"
     # Identifies the crawler to publishers. Add a contact URL once the site is public,
-    # e.g. "AIDailyBot/0.1 (+https://your-domain/bot)".
-    http_user_agent: str = "AIDailyBot/0.1"
+    # e.g. "InshortsAIBot/0.1 (+https://your-domain/bot)".
+    http_user_agent: str = "InshortsAIBot/0.1"
     ingest_lookback_hours: int = Field(72, ge=1, le=24 * 30)
     ingest_max_items_per_source: int = Field(25, ge=1, le=200)
     ingest_request_timeout_seconds: float = Field(20.0, gt=0, le=120)
@@ -46,7 +46,7 @@ class Settings(BaseSettings):
     groq_api_key: SecretStr | None = None
     groq_base_url: str = "https://api.groq.com/openai/v1"
     # Prompt template version (generate/prompts.py). Recorded on every draft.
-    llm_prompt_version: str = "draft-v1"
+    llm_prompt_version: str = "draft-v2"
     llm_temperature: float = Field(0.2, ge=0, le=2)
     # Includes the model's hidden reasoning for reasoning models such as gpt-oss.
     llm_max_output_tokens: int = Field(2500, ge=256, le=32_000)

@@ -11,7 +11,7 @@ import { requireOnboardedUser } from "@/lib/auth/dal";
 import { getPost } from "@/lib/feed/queries";
 
 // Static title: post content needs login, so link previews can't show it anyway.
-export const metadata: Metadata = { title: "AI Daily" };
+export const metadata: Metadata = { title: "InshortsAI" };
 
 export default async function PostPage({ params }: PageProps<"/p/[id]">) {
   const { id } = await params;
@@ -88,7 +88,7 @@ export default async function PostPage({ params }: PageProps<"/p/[id]">) {
           ))}
         </ul>
         <p className="text-xs text-zinc-500">
-          Summaries are written by AI Daily from these sources and reviewed by an editor. Read the
+          Summaries are written by InshortsAI from these sources and reviewed by an editor. Read the
           originals for full details.
         </p>
       </section>

@@ -2,9 +2,9 @@ from datetime import UTC, datetime
 
 import pytest
 
-from ai_daily.ingest.connectors import ConnectorError, SourceRecord, get_connector
-from ai_daily.ingest.connectors.rss import RssConnector, parse_feed
-from ai_daily.ingest.extract import extract_article
+from inshortsai.ingest.connectors import ConnectorError, SourceRecord, get_connector
+from inshortsai.ingest.connectors.rss import RssConnector, parse_feed
+from inshortsai.ingest.extract import extract_article
 
 from .conftest import fixture_bytes
 

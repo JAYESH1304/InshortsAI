@@ -1,4 +1,4 @@
-"""Command-line entry point: `ai-daily <command>`.
+"""Command-line entry point: `inshortsai <command>`.
 
 Each pipeline job is an independent command, so ingestion, clustering and
 generation can be run (and re-run) separately.
@@ -11,24 +11,24 @@ from uuid import UUID
 import psycopg
 import typer
 
-from ai_daily import __version__
-from ai_daily.cluster.embeddings import EmbeddingConfigError, LocalEmbedder
-from ai_daily.cluster.runner import ClusterOptions, ClusterReport, run_cluster
-from ai_daily.cluster.store import ClusterStore
-from ai_daily.config import get_settings
-from ai_daily.db import DatabaseConfigError, DatabaseConnectionError, connect
-from ai_daily.db.connection import check_database
-from ai_daily.db.jobs import JobAlreadyRunningError, PipelineJobRepository
-from ai_daily.generate.llm import GroqClient, LLMConfigError
-from ai_daily.generate.runner import GenerateOptions, GenerateReport, run_generate
-from ai_daily.ingest.http import HttpFetcher
-from ai_daily.ingest.runner import AllSourcesFailedError, IngestOptions, IngestReport, run_ingest
-from ai_daily.ingest.sources import SourceRepository, SourcesFileError, load_sources_file
-from ai_daily.log import configure_logging
+from inshortsai import __version__
+from inshortsai.cluster.embeddings import EmbeddingConfigError, LocalEmbedder
+from inshortsai.cluster.runner import ClusterOptions, ClusterReport, run_cluster
+from inshortsai.cluster.store import ClusterStore
+from inshortsai.config import get_settings
+from inshortsai.db import DatabaseConfigError, DatabaseConnectionError, connect
+from inshortsai.db.connection import check_database
+from inshortsai.db.jobs import JobAlreadyRunningError, PipelineJobRepository
+from inshortsai.generate.llm import GroqClient, LLMConfigError
+from inshortsai.generate.runner import GenerateOptions, GenerateReport, run_generate
+from inshortsai.ingest.http import HttpFetcher
+from inshortsai.ingest.runner import AllSourcesFailedError, IngestOptions, IngestReport, run_ingest
+from inshortsai.ingest.sources import SourceRepository, SourcesFileError, load_sources_file
+from inshortsai.log import configure_logging
 
 app = typer.Typer(
-    name="ai-daily",
-    help="AI Daily content pipeline. Each job runs independently.",
+    name="inshortsai",
+    help="InshortsAI content pipeline. Each job runs independently.",
     no_args_is_help=True,
     add_completion=False,
 )
@@ -143,7 +143,7 @@ def sources_list() -> None:
     except (DatabaseConfigError, DatabaseConnectionError) as exc:
         _fail(str(exc))
     if not rows:
-        typer.echo("No sources yet. Run `ai-daily sources sync`.")
+        typer.echo("No sources yet. Run `inshortsai sources sync`.")
         return
     for r in rows:
         last = r["last_fetched_at"].strftime("%Y-%m-%d %H:%M") if r["last_fetched_at"] else "never"
@@ -286,7 +286,7 @@ def _print_cluster_report(report: ClusterReport, verbose: bool) -> None:
             typer.echo(f"  new        {o.title[:70]}" + (f"  (nearest {scores})" if scores else ""))
     t = report.totals()
     if not t["articles"]:
-        typer.echo("No new articles to cluster. Run `ai-daily ingest` first.")
+        typer.echo("No new articles to cluster. Run `inshortsai ingest` first.")
         return
     prefix = "Dry run (nothing saved): " if report.job_id is None else ""
     typer.secho(
@@ -314,7 +314,7 @@ def clusters(
     if multi:
         rows = [r for r in rows if r["articles"] > 1][:limit]
     if not rows:
-        typer.echo("No clusters yet. Run `ai-daily cluster`.")
+        typer.echo("No clusters yet. Run `inshortsai cluster`.")
         return
     for r in rows:
         flags = (" NEW SOURCES" if r["has_new_sources"] else "") + (
@@ -346,7 +346,7 @@ def generate(
     try:
         cluster_ids = [UUID(c) for c in cluster] if cluster else None
     except ValueError:
-        _fail("--cluster takes a cluster id (UUID); see `ai-daily clusters`.")
+        _fail("--cluster takes a cluster id (UUID); see `inshortsai clusters`.")
     client = None
     try:
         if not dry_run:
@@ -393,7 +393,9 @@ def _print_generate_report(report: GenerateReport) -> None:
         typer.echo(f"Dry run: {t['clusters']} eligible clusters. Nothing was sent or saved.")
         return
     if not t["clusters"] and not report.stopped:
-        typer.echo("No clusters need a draft. Run `ai-daily ingest` and `ai-daily cluster` first.")
+        typer.echo(
+            "No clusters need a draft. Run `inshortsai ingest` and `inshortsai cluster` first."
+        )
         return
     if report.stopped:
         typer.secho(

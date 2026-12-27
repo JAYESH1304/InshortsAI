@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { Alert } from "@/components/ui/alert";
+import { emailAuthEnabled } from "@/lib/auth/email-auth";
 import { safeNextPath } from "@/lib/auth/paths";
 
 import { LoginForm } from "./login-form";
 
-export const metadata: Metadata = { title: "Log in · AI Daily" };
+export const metadata: Metadata = { title: "Log in · InshortsAI" };
 
 // Fixed notices only: never echo arbitrary query text into the page.
 const NOTICES: Record<string, string> = {
@@ -32,9 +33,9 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
         </p>
       </div>
       {notice ? <Alert tone="success">{notice}</Alert> : null}
-      <LoginForm next={next} />
+      <LoginForm next={next} canResetPassword={emailAuthEnabled} />
       <p className="text-center text-sm text-zinc-500">
-        New to AI Daily?{" "}
+        New to InshortsAI?{" "}
         <Link href={signupHref} className="font-medium text-zinc-900 underline dark:text-zinc-100">
           Create an account
         </Link>

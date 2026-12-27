@@ -3,8 +3,9 @@ import Link from "next/link";
 
 import { Brand } from "@/components/brand";
 import { buttonClasses } from "@/components/ui/button-styles";
+import { emailAuthEnabled } from "@/lib/auth/email-auth";
 
-export const metadata: Metadata = { title: "Link expired · AI Daily" };
+export const metadata: Metadata = { title: "Link expired · InshortsAI" };
 
 export default function AuthErrorPage() {
   return (
@@ -23,9 +24,11 @@ export default function AuthErrorPage() {
           <Link href="/login" className={`${buttonClasses.base} ${buttonClasses.primary}`}>
             Go to log in
           </Link>
-          <Link href="/forgot-password" className={`${buttonClasses.base} ${buttonClasses.secondary}`}>
-            Request a new reset link
-          </Link>
+          {emailAuthEnabled ? (
+            <Link href="/forgot-password" className={`${buttonClasses.base} ${buttonClasses.secondary}`}>
+              Request a new reset link
+            </Link>
+          ) : null}
         </div>
       </div>
     </div>

@@ -3,8 +3,8 @@ from datetime import UTC, datetime
 
 import pytest
 
-from ai_daily.generate.output import DraftValidationError, parse_json, validate_draft
-from ai_daily.generate.prompts import (
+from inshortsai.generate.output import DraftValidationError, parse_json, validate_draft
+from inshortsai.generate.prompts import (
     DRAFT_V1,
     Category,
     SourceArticle,
@@ -96,6 +96,12 @@ def test_parse_json_accepts_code_fences_and_rejects_non_objects():
 
 def test_prompt_registry():
     assert get_prompt("draft-v1") is DRAFT_V1
+    # The rename changed only the app's name in the instructions.
+    v2 = get_prompt("draft-v2")
+    assert "news editor at InshortsAI," in v2.system and "AI Daily" not in v2.system
+    assert v2.system.replace("InshortsAI", "AI Daily") == DRAFT_V1.system
+    assert v2.summary_words == DRAFT_V1.summary_words
+    assert v2.expanded_words == DRAFT_V1.expanded_words
     with pytest.raises(ValueError, match="Unknown LLM_PROMPT_VERSION 'draft-v9'"):
         get_prompt("draft-v9")
 

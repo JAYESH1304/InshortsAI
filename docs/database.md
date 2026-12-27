@@ -107,13 +107,13 @@ allows a user's own rows, on published posts. No migration was needed.
 - `last_fetched_at` is the last successful fetch.
 - `last_error`, `last_error_at` and `consecutive_failures` record failures; they are reset on success.
 
-Sources are configured in `pipeline/sources.toml` and applied with `ai-daily sources sync`.
+Sources are configured in `pipeline/sources.toml` and applied with `inshortsai sources sync`.
 New articles get `status = 'ingested'`, with `metadata.extraction` recording how their text was
 obtained, plus `ingest_job_id`.
 
 ## Clustering state (Job 7)
 
-`ai-daily cluster` writes:
+`inshortsai cluster` writes:
 - **`articles`:** `embedding` and `embedding_model`. `status` becomes `clustered`, or `skipped` for
   exact duplicates. `metadata.clustering` holds `decision` (`merge`/`uncertain`/`new`), `reason`,
   `semantic`, `title_similarity`, `cluster_id` and, for uncertain ones, `possible_duplicate_of`.
@@ -128,7 +128,7 @@ Clusters with a `null` centroid (the Job 5 sample data) are never candidates.
 
 ## Generation state (Job 8)
 
-`ai-daily generate` moves an eligible cluster `clustered | generation_failed → generating`, then:
+`inshortsai generate` moves an eligible cluster `clustered | generation_failed → generating`, then:
 - **Success.** One `editorial_drafts` row is written with `generation_status = 'completed'` and
   `reviewer_status = 'pending_review'`, plus:
   - `model_name` and `prompt_version`;

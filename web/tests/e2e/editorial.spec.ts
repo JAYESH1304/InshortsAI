@@ -73,7 +73,7 @@ test("failed generations have their own tab with the error and how to retry", as
     await card.getByRole("link", { name: failed.title }).click();
     await expect(page).toHaveURL(`/admin/review/${failed.draftId}`);
     await expect(page.getByText("Generation failed").first()).toBeVisible();
-    await expect(page.getByText(`ai-daily generate -c ${failed.clusterId}`)).toBeVisible();
+    await expect(page.getByText(`inshortsai generate -c ${failed.clusterId}`)).toBeVisible();
     await expect(page.getByRole("form", { name: "Edit and approve" })).toHaveCount(0);
   } finally {
     await failed.cleanup();

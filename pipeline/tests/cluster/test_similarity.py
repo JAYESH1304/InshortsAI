@@ -4,11 +4,11 @@ from datetime import UTC, datetime
 import pytest
 from pydantic import ValidationError
 
-from ai_daily.cluster.embeddings import MAX_BODY_CHARS, article_embedding_text, to_pgvector
-from ai_daily.cluster.runner import url_keys
-from ai_daily.cluster.similarity import Thresholds, decide, title_similarity, title_tokens
-from ai_daily.cluster.store import PendingArticle
-from ai_daily.config import Settings
+from inshortsai.cluster.embeddings import MAX_BODY_CHARS, article_embedding_text, to_pgvector
+from inshortsai.cluster.runner import url_keys
+from inshortsai.cluster.similarity import Thresholds, decide, title_similarity, title_tokens
+from inshortsai.cluster.store import PendingArticle
+from inshortsai.config import Settings
 
 T = Thresholds(merge=0.88, title_assist=0.84, title_min=0.45, uncertain=0.80)
 

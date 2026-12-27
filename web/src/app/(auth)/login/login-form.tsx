@@ -10,7 +10,7 @@ import { initialFormState } from "@/lib/forms";
 
 import { login, resendConfirmation } from "../actions";
 
-export function LoginForm({ next }: { next: string }) {
+export function LoginForm({ next, canResetPassword }: { next: string; canResetPassword: boolean }) {
   const [state, action] = useActionState(login, initialFormState);
   const [resendState, resendAction] = useActionState(resendConfirmation, initialFormState);
 
@@ -38,15 +38,17 @@ export function LoginForm({ next }: { next: string }) {
           required
           errors={state.fieldErrors?.password}
         />
-        <div className="-mt-1 text-right">
-          <Link href="/forgot-password" className="text-sm text-zinc-500 underline">
-            Forgot password?
-          </Link>
-        </div>
+        {canResetPassword ? (
+          <div className="-mt-1 text-right">
+            <Link href="/forgot-password" className="text-sm text-zinc-500 underline">
+              Forgot password?
+            </Link>
+          </div>
+        ) : null}
         <SubmitButton pendingText="Logging in…">Log in</SubmitButton>
       </form>
 
-      {state.flags?.needsConfirmation ? (
+      {state.flags?.needsConfirmation && canResetPassword ? (
         <form action={resendAction} className="flex flex-col gap-2">
           <input type="hidden" name="email" value={state.values?.email ?? ""} />
           <SubmitButton variant="secondary" pendingText="Sending…">

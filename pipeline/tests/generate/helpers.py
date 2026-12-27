@@ -3,7 +3,7 @@
 import json
 from typing import Any
 
-from ai_daily.generate.llm import LLMResponse
+from inshortsai.generate.llm import LLMResponse
 
 CATEGORY_SLUGS = [
     "models-benchmarks", "big-tech", "tools-launches", "practical-use-cases",

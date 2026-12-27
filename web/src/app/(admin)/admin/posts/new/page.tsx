@@ -7,7 +7,7 @@ import { getCategories } from "@/lib/data/interests";
 
 import { NewPostForm } from "./new-post-form";
 
-export const metadata: Metadata = { title: "New sample post · AI Daily", robots: { index: false } };
+export const metadata: Metadata = { title: "New sample post · InshortsAI", robots: { index: false } };
 
 // Admin-only: publish a hand-written post (sample content before the pipeline
 // exists). Real posts come from approved drafts in the review queue.

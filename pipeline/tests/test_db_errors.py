@@ -2,8 +2,8 @@
 
 import pytest
 
-from ai_daily.config import Settings
-from ai_daily.db import DatabaseConfigError, DatabaseConnectionError, connect
+from inshortsai.config import Settings
+from inshortsai.db import DatabaseConfigError, DatabaseConnectionError, connect
 
 
 def test_missing_database_url_gives_actionable_error(monkeypatch):

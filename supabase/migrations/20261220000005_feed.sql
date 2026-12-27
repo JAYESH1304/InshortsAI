@@ -1,5 +1,5 @@
 -- =============================================================================
--- AI Daily: basic feed
+-- InshortsAI: basic feed
 --
 -- post_cards: one row per post with everything a news card needs. It is a
 --   SECURITY INVOKER view, so the RLS on posts / post_categories / post_sources

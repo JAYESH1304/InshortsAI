@@ -11,10 +11,10 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from ai_daily.config import Settings
-from ai_daily.db import connect
-from ai_daily.generate.llm import LLMConfigError, LLMError, LLMResponse, RateLimitExhausted
-from ai_daily.generate.runner import GenerateOptions, run_generate
+from inshortsai.config import Settings
+from inshortsai.db import connect
+from inshortsai.generate.llm import LLMConfigError, LLMError, LLMResponse, RateLimitExhausted
+from inshortsai.generate.runner import GenerateOptions, run_generate
 from tests.generate.helpers import FakeLLM, draft_json, words
 
 TEST_DB = os.environ.get("TEST_DATABASE_URL")
@@ -169,7 +169,7 @@ def test_generates_a_validated_draft_with_provenance(world):
     assert draft["suggested_categories"] == ["models-benchmarks", "research"]
     assert draft["suggested_tags"] == ["lab", "model-z"]
     assert draft["importance_score"] == 7
-    assert draft["model_name"] == "fake-llm" and draft["prompt_version"] == "draft-v1"
+    assert draft["model_name"] == "fake-llm" and draft["prompt_version"] == "draft-v2"
     arts = [arts[0], arts[2], arts[1]]  # primary, then with text, then thin
     assert draft["input_article_ids"] == [a["id"] for a in arts]
     assert draft["sources"] == [

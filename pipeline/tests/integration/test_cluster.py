@@ -15,9 +15,9 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from ai_daily.cluster.runner import ClusterOptions, run_cluster
-from ai_daily.config import Settings
-from ai_daily.db import connect
+from inshortsai.cluster.runner import ClusterOptions, run_cluster
+from inshortsai.config import Settings
+from inshortsai.db import connect
 
 TEST_DB = os.environ.get("TEST_DATABASE_URL")
 pytestmark = pytest.mark.skipif(not TEST_DB, reason="TEST_DATABASE_URL not set")
@@ -116,7 +116,7 @@ class World:
     ) -> uuid.UUID:
         from psycopg.types.json import Jsonb
 
-        from ai_daily.ingest.text import content_hash
+        from inshortsai.ingest.text import content_hash
 
         self.vectors[title] = vector
         slug = slug or uuid.uuid4().hex[:10]
@@ -383,7 +383,7 @@ def test_wrong_embedding_size_fails_the_job_without_changes(world):
 def test_new_coverage_never_revives_a_rejected_story(world):
     """A rejected story stays rejected when more articles about it arrive: they join it
     (so they don't become a fresh duplicate story), and it is never generated again."""
-    from ai_daily.generate.runner import GenerateOptions, run_generate
+    from inshortsai.generate.runner import GenerateOptions, run_generate
     from tests.generate.helpers import FakeLLM
 
     first = world.article("Rejected story", vec(15))

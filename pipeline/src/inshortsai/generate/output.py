@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass
 from typing import Any
 
-from ai_daily.generate.prompts import PromptVersion
+from inshortsai.generate.prompts import PromptVersion
 
 HEADLINE_MIN_CHARS = 10
 HEADLINE_HARD_MAX_CHARS = 140  # web allows 200

@@ -1,8 +1,8 @@
 import httpx
 import pytest
 
-from ai_daily.config import Settings
-from ai_daily.ingest.http import FetchError, is_public_address
+from inshortsai.config import Settings
+from inshortsai.ingest.http import FetchError, is_public_address
 
 URL = "https://site.example/page"
 
@@ -18,7 +18,7 @@ def test_sends_user_agent_and_returns_final_url(make_fetcher):
     assert resp.url == URL
     assert resp.content_type == "text/html"
     assert resp.text() == "<p>hi</p>"
-    assert seen[0].headers["user-agent"] == "AIDailyBot/test"
+    assert seen[0].headers["user-agent"] == "InshortsAIBot/test"
 
 
 def test_retries_temporary_failures_then_succeeds(make_fetcher):
@@ -108,7 +108,9 @@ def test_public_address_check(address, public):
 
 
 def test_robots_txt_is_respected_and_cached(make_fetcher):
-    robots = "User-agent: *\nDisallow: /private/\n\nUser-agent: AIDailyBot\nDisallow: /no-bots/\n"
+    robots = (
+        "User-agent: *\nDisallow: /private/\n\nUser-agent: InshortsAIBot\nDisallow: /no-bots/\n"
+    )
     fetcher, seen = make_fetcher(
         {"https://site.example/robots.txt": httpx.Response(200, text=robots)}
     )
@@ -145,5 +147,5 @@ def test_invalid_url_is_rejected(make_fetcher):
 
 def test_settings_defaults_are_sane():
     s = Settings(_env_file=None)
-    assert s.http_user_agent.startswith("AIDailyBot/")
+    assert s.http_user_agent.startswith("InshortsAIBot/")
     assert s.ingest_lookback_hours == 72

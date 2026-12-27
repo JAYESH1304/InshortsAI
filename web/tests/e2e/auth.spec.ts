@@ -4,6 +4,7 @@ import {
   PASSWORD,
   completeOnboarding,
   createConfirmedUser,
+  emailAuthOn,
   getAuthEmailLink,
   login,
   logout,
@@ -38,7 +39,97 @@ test.describe("route protection", () => {
   });
 });
 
-test.describe("signup", () => {
+test.describe("signup form", () => {
+  test("shows validation errors", async ({ page }) => {
+    await page.goto("/signup");
+    await page.getByRole("button", { name: "Create account" }).click();
+    await expect(page.getByText("Enter your name")).toBeVisible();
+    await expect(page.getByText("Enter a valid email address")).toBeVisible();
+
+    await page.getByLabel("Name").fill("Weak");
+    await page.getByLabel("Email").fill(uniqueEmail("weak"));
+    await page.getByLabel("Password").fill("password");
+    await page.getByRole("button", { name: "Create account" }).click();
+    await expect(page.locator("#password-error")).toHaveText(
+      "At least 8 characters, including a letter and a number.",
+    );
+    // Typed values are kept (except the password).
+    await expect(page.getByLabel("Name")).toHaveValue("Weak");
+  });
+});
+
+test.describe("signup without email (the default)", () => {
+  test.skip(emailAuthOn, "only when auth emails are off");
+
+  test("sign up, pick interests, land on home: no email step", async ({ page }) => {
+    await page.goto("/signup");
+    await page.getByLabel("Name").fill("Meera Iyer");
+    await page.getByLabel("Email").fill(uniqueEmail("signup"));
+    await page.getByLabel("Password").fill(PASSWORD);
+    await page.getByRole("button", { name: "Create account" }).click();
+
+    await completeOnboarding(page, ["AI Research and Breakthroughs"]);
+    await expect(page).toHaveURL("/");
+    await expect(page.getByRole("list", { name: "News" })).toBeVisible();
+  });
+
+  test("a shared post link survives signup and onboarding", async ({ page }) => {
+    await page.goto("/p/shared-456");
+    await page.getByRole("link", { name: "Create an account" }).click();
+    await page.getByLabel("Name").fill("Shared Reader");
+    await page.getByLabel("Email").fill(uniqueEmail("shared"));
+    await page.getByLabel("Password").fill(PASSWORD);
+    await page.getByRole("button", { name: "Create account" }).click();
+
+    await completeOnboarding(page, ["Big Tech Announcements"]);
+    await expect(page).toHaveURL("/p/shared-456");
+  });
+
+  test("the same email cannot sign up twice", async ({ page }) => {
+    const user = await createConfirmedUser();
+    await page.goto("/signup");
+    await page.getByLabel("Name").fill("Copy Cat");
+    await page.getByLabel("Email").fill(user.email);
+    await page.getByLabel("Password").fill(PASSWORD);
+    await page.getByRole("button", { name: "Create account" }).click();
+    await expect(page.getByRole("alert")).toBeVisible();
+    await expect(page).toHaveURL(/\/signup/);
+  });
+
+  test("an account created while confirmation was on gets a clear message", async ({ page }) => {
+    const user = await createConfirmedUser({ unconfirmed: true });
+    await login(page, user.email);
+    await expect(page.getByText("This account isn't activated yet.")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Resend confirmation email" })).toHaveCount(0);
+  });
+
+  test("password reset is hidden; signed-in users change it in Settings", async ({ page }) => {
+    const user = await createConfirmedUser();
+    await page.goto("/login");
+    await expect(page.getByRole("link", { name: "Forgot password?" })).toHaveCount(0);
+    expect((await page.goto("/forgot-password"))!.status()).toBe(404);
+    await expect(page.getByRole("heading", { name: "We couldn't find that" })).toBeVisible();
+
+    await login(page, user.email);
+    await completeOnboarding(page, ["AI Research and Breakthroughs"]);
+    await page.goto("/settings");
+    await page.getByRole("link", { name: "Change password" }).click();
+    await page.getByLabel("New password", { exact: true }).fill("BrandNew456");
+    await page.getByLabel("Confirm new password").fill("BrandNew456");
+    await page.getByRole("button", { name: "Update password" }).click();
+    await expect(page.getByText("Your password has been updated.")).toBeVisible();
+
+    await logout(page);
+    await login(page, user.email, user.password);
+    await expect(page.getByText("Incorrect email or password.")).toBeVisible();
+    await login(page, user.email, "BrandNew456");
+    await expect(page).toHaveURL("/");
+  });
+});
+
+test.describe("signup with email confirmation", () => {
+  test.skip(!emailAuthOn, "run with NEXT_PUBLIC_EMAIL_AUTH=on (see helpers.ts)");
+
   test("sign up, confirm email, pick interests, land on home", async ({ page }) => {
     const email = uniqueEmail("signup");
 
@@ -58,7 +149,7 @@ test.describe("signup", () => {
     await page.getByRole("button", { name: "Resend confirmation email" }).click();
     await expect(page.getByText("Confirmation email sent")).toBeVisible();
 
-    await page.goto(await getAuthEmailLink(page, email, "Confirm your AI Daily account"));
+    await page.goto(await getAuthEmailLink(page, email, "Confirm your InshortsAI account"));
     await expect(page).toHaveURL(/\/onboarding/);
 
     // Continue stays disabled until something is picked.
@@ -82,23 +173,6 @@ test.describe("signup", () => {
     await expect(page.getByRole("checkbox", { name: /AI Safety and Risks/ })).toBeChecked();
   });
 
-  test("shows validation errors", async ({ page }) => {
-    await page.goto("/signup");
-    await page.getByRole("button", { name: "Create account" }).click();
-    await expect(page.getByText("Enter your name")).toBeVisible();
-    await expect(page.getByText("Enter a valid email address")).toBeVisible();
-
-    await page.getByLabel("Name").fill("Weak");
-    await page.getByLabel("Email").fill(uniqueEmail("weak"));
-    await page.getByLabel("Password").fill("password");
-    await page.getByRole("button", { name: "Create account" }).click();
-    await expect(page.locator("#password-error")).toHaveText(
-      "At least 8 characters, including a letter and a number.",
-    );
-    // Typed values are kept (except the password).
-    await expect(page.getByLabel("Name")).toHaveValue("Weak");
-  });
-
   test("a shared post link survives signup, confirmation and onboarding", async ({ page }) => {
     const email = uniqueEmail("shared");
     await page.goto("/p/shared-123");
@@ -111,7 +185,7 @@ test.describe("signup", () => {
     await page.getByRole("button", { name: "Create account" }).click();
     await expect(page.getByText("Check your email")).toBeVisible();
 
-    await page.goto(await getAuthEmailLink(page, email, "Confirm your AI Daily account"));
+    await page.goto(await getAuthEmailLink(page, email, "Confirm your InshortsAI account"));
     await completeOnboarding(page, ["Big Tech Announcements"]);
     // The post id is made up, so this ends on the not-found page; what matters is the destination.
     await expect(page).toHaveURL("/p/shared-123");
@@ -184,6 +258,8 @@ test.describe("settings", () => {
 });
 
 test.describe("password reset", () => {
+  test.skip(!emailAuthOn, "run with NEXT_PUBLIC_EMAIL_AUTH=on (see helpers.ts)");
+
   test("reset via email link, then only the new password works", async ({ page }) => {
     const user = await createConfirmedUser();
     const newPassword = "BrandNew456";
@@ -196,7 +272,7 @@ test.describe("password reset", () => {
     await page.getByRole("button", { name: "Send reset link" }).click();
     await expect(page.getByText("If an account exists for that email")).toBeVisible();
 
-    const link = await getAuthEmailLink(page, user.email, "Reset your AI Daily password");
+    const link = await getAuthEmailLink(page, user.email, "Reset your InshortsAI password");
     await page.goto(link);
     await expect(page).toHaveURL("/update-password");
 

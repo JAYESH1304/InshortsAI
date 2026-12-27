@@ -3,9 +3,9 @@ import json
 import pytest
 from typer.testing import CliRunner
 
-from ai_daily import __version__
-from ai_daily.cli import app
-from ai_daily.config import get_settings
+from inshortsai import __version__
+from inshortsai.cli import app
+from inshortsai.config import get_settings
 
 runner = CliRunner()
 

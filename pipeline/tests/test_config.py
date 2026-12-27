@@ -1,6 +1,6 @@
 import pytest
 
-from ai_daily.config import Settings
+from inshortsai.config import Settings
 
 
 @pytest.fixture(autouse=True)

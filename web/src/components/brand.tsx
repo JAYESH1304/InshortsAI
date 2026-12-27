@@ -9,7 +9,7 @@ export function Brand({ href = "/" }: { href?: string }) {
       >
         AI
       </span>
-      <span>AI Daily</span>
+      <span>InshortsAI</span>
     </Link>
   );
 }

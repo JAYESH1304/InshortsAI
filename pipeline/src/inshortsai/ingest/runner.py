@@ -18,17 +18,17 @@ from typing import Any
 from urllib.parse import urlsplit
 from uuid import UUID
 
-from ai_daily.config import Settings
-from ai_daily.db.connection import Connection
-from ai_daily.db.jobs import track_job
-from ai_daily.ingest.articles import ArticleRepository, NewArticle
-from ai_daily.ingest.connectors import ConnectorError, FeedItem, SourceRecord, get_connector
-from ai_daily.ingest.extract import MIN_TEXT_CHARS, Extracted, extract_article
-from ai_daily.ingest.http import FetchError, HttpFetcher
-from ai_daily.ingest.sources import SourceRepository
-from ai_daily.ingest.text import content_hash, truncate
-from ai_daily.ingest.urls import canonicalize_url
-from ai_daily.log import get_logger
+from inshortsai.config import Settings
+from inshortsai.db.connection import Connection
+from inshortsai.db.jobs import track_job
+from inshortsai.ingest.articles import ArticleRepository, NewArticle
+from inshortsai.ingest.connectors import ConnectorError, FeedItem, SourceRecord, get_connector
+from inshortsai.ingest.extract import MIN_TEXT_CHARS, Extracted, extract_article
+from inshortsai.ingest.http import FetchError, HttpFetcher
+from inshortsai.ingest.sources import SourceRepository
+from inshortsai.ingest.text import content_hash, truncate
+from inshortsai.ingest.urls import canonicalize_url
+from inshortsai.log import get_logger
 
 log = get_logger(__name__)
 
@@ -117,7 +117,7 @@ def run_ingest(
         totals = report.totals()
         if totals["sources"] and totals["sources_failed"] == totals["sources"]:
             raise AllSourcesFailedError(
-                f"All {totals['sources']} sources failed; see `ai-daily sources list`."
+                f"All {totals['sources']} sources failed; see `inshortsai sources list`."
             )
     return report
 

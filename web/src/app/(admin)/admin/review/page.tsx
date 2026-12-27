@@ -17,7 +17,7 @@ import {
 import { requireAdmin } from "@/lib/auth/dal";
 import { isUuid } from "@/lib/feed/cursor";
 
-export const metadata: Metadata = { title: "Review queue · AI Daily", robots: { index: false } };
+export const metadata: Metadata = { title: "Review queue · InshortsAI", robots: { index: false } };
 
 type Tab = ReviewStatus | "failed";
 
@@ -178,8 +178,8 @@ function FailedList({ items }: { items: Awaited<ReturnType<typeof getFailedGener
     <>
       <p className="mb-4 text-sm text-zinc-600 dark:text-zinc-400">
         These stories have no draft because generation failed. The next{" "}
-        <code className="text-xs">ai-daily generate</code> run retries them automatically, up to its failure limit; to
-        retry one now, run <code className="text-xs">ai-daily generate -c &lt;story id&gt;</code>.
+        <code className="text-xs">inshortsai generate</code> run retries them automatically, up to its failure limit; to
+        retry one now, run <code className="text-xs">inshortsai generate -c &lt;story id&gt;</code>.
       </p>
       <ul aria-label="Failed stories" className="flex flex-col gap-3">
         {items.map((f) => (

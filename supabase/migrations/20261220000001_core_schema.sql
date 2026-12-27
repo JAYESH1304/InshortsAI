@@ -1,5 +1,5 @@
 -- =============================================================================
--- AI Daily: core schema
+-- InshortsAI: core schema
 --
 -- Pipeline 1 (aggregation/editorial): sources, articles, story_clusters,
 --   cluster_articles, editorial_drafts, pipeline_jobs

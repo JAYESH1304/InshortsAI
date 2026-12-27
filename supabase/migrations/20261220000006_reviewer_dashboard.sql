@@ -1,5 +1,5 @@
 -- =============================================================================
--- AI Daily: reviewer dashboard (Job 5)
+-- InshortsAI: reviewer dashboard (Job 5)
 --
 -- 1. approve_draft gains an importance override (reviewers can re-rate a
 --    story) and specific error codes the dashboard can show:

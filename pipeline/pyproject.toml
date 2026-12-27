@@ -1,7 +1,7 @@
 [project]
-name = "ai-daily-pipeline"
+name = "inshortsai-pipeline"
 version = "0.1.0"
-description = "AI Daily content aggregation pipeline: ingest, cluster, generate."
+description = "InshortsAI content aggregation pipeline: ingest, cluster, generate."
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
-ai-daily = "ai_daily.cli:app"
+inshortsai = "inshortsai.cli:app"
 
 [dependency-groups]
 dev = [
@@ -29,7 +29,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["src/ai_daily"]
+packages = ["src/inshortsai"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -43,4 +43,4 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
 # Prompt text reads better unwrapped.
-"src/ai_daily/generate/prompts.py" = ["E501"]
+"src/inshortsai/generate/prompts.py" = ["E501"]

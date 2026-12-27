@@ -1,5 +1,5 @@
 -- =============================================================================
--- AI Daily: Row Level Security
+-- InshortsAI: Row Level Security
 --
 -- Access model
 --   anon           : categories only. Every other read requires login (posts

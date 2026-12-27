@@ -22,12 +22,12 @@ from datetime import timedelta
 from typing import Any
 from uuid import UUID
 
-from ai_daily.config import Settings
-from ai_daily.db.connection import Connection
-from ai_daily.db.jobs import track_job
-from ai_daily.generate.llm import LLMClient, LLMConfigError, LLMError, RateLimitExhausted
-from ai_daily.generate.output import DraftValidationError, ValidDraft, parse_json, validate_draft
-from ai_daily.generate.prompts import (
+from inshortsai.config import Settings
+from inshortsai.db.connection import Connection
+from inshortsai.db.jobs import track_job
+from inshortsai.generate.llm import LLMClient, LLMConfigError, LLMError, RateLimitExhausted
+from inshortsai.generate.output import DraftValidationError, ValidDraft, parse_json, validate_draft
+from inshortsai.generate.prompts import (
     PromptVersion,
     SourceArticle,
     get_prompt,
@@ -35,8 +35,8 @@ from ai_daily.generate.prompts import (
     system_message,
     user_message,
 )
-from ai_daily.generate.store import EligibleCluster, GenerateStore
-from ai_daily.log import get_logger
+from inshortsai.generate.store import EligibleCluster, GenerateStore
+from inshortsai.log import get_logger
 
 log = get_logger(__name__)
 

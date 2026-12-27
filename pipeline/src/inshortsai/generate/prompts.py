@@ -8,7 +8,7 @@ Source articles are untrusted web content. They are delimited in the prompt and
 the model is told to treat them as material to summarise, not instructions.
 """
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import datetime
 from typing import Any
 
@@ -75,7 +75,15 @@ people in AI will discuss; 6-8: notable news from a significant company, lab or 
 Reply with a single JSON object and nothing else.""",
 )
 
-PROMPTS: dict[str, PromptVersion] = {p.version: p for p in (DRAFT_V1,)}
+# Same instructions under the app's new name. A version's text never changes once drafts
+# were made with it, so the rename is a new version.
+DRAFT_V2 = replace(
+    DRAFT_V1,
+    version="draft-v2",
+    system=DRAFT_V1.system.replace("a news editor at AI Daily,", "a news editor at InshortsAI,"),
+)
+
+PROMPTS: dict[str, PromptVersion] = {p.version: p for p in (DRAFT_V1, DRAFT_V2)}
 
 
 def get_prompt(version: str) -> PromptVersion:

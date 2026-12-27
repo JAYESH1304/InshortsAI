@@ -1,6 +1,6 @@
 """Source configuration: pipeline/sources.toml (reviewed in git) → public.sources (runtime).
 
-`ai-daily sources sync` upserts the file into the table by slug. The table also holds
+`inshortsai sources sync` upserts the file into the table by slug. The table also holds
 runtime state (etag, last error, ...), which the file never touches.
 """
 
@@ -12,9 +12,9 @@ from uuid import UUID
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator, model_validator
 
-from ai_daily.db.connection import Connection
-from ai_daily.ingest.connectors.base import SourceRecord
-from ai_daily.ingest.urls import is_http_url
+from inshortsai.db.connection import Connection
+from inshortsai.ingest.connectors.base import SourceRecord
+from inshortsai.ingest.urls import is_http_url
 
 SourceType = Literal["rss", "blog", "arxiv", "newsletter", "api", "other"]
 

@@ -6,10 +6,10 @@ from datetime import UTC, datetime
 
 import feedparser
 
-from ai_daily.ingest.connectors.base import ConnectorError, FeedItem, FetchResult, SourceRecord
-from ai_daily.ingest.http import HttpFetcher
-from ai_daily.ingest.text import single_line, strip_html
-from ai_daily.ingest.urls import absolute_url
+from inshortsai.ingest.connectors.base import ConnectorError, FeedItem, FetchResult, SourceRecord
+from inshortsai.ingest.http import HttpFetcher
+from inshortsai.ingest.text import single_line, strip_html
+from inshortsai.ingest.urls import absolute_url
 
 ACCEPT = (
     "application/rss+xml, application/atom+xml, application/xml;q=0.9, text/xml;q=0.9, */*;q=0.5"

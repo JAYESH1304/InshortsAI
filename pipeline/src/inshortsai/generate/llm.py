@@ -17,8 +17,8 @@ from typing import Any, Protocol
 
 import httpx
 
-from ai_daily.config import Settings
-from ai_daily.log import get_logger
+from inshortsai.config import Settings
+from inshortsai.log import get_logger
 
 log = get_logger(__name__)
 

@@ -1,4 +1,4 @@
-from ai_daily.cli import app
+from inshortsai.cli import app
 
 if __name__ == "__main__":
     app()

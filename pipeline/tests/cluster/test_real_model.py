@@ -8,8 +8,8 @@ import os
 
 import pytest
 
-from ai_daily.cluster.embeddings import EmbeddingConfigError, LocalEmbedder
-from ai_daily.config import Settings
+from inshortsai.cluster.embeddings import EmbeddingConfigError, LocalEmbedder
+from inshortsai.config import Settings
 
 pytestmark = pytest.mark.skipif(
     not os.environ.get("RUN_MODEL_TESTS"), reason="RUN_MODEL_TESTS not set"

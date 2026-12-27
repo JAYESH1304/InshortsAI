@@ -4,7 +4,7 @@ import { requireUser } from "@/lib/auth/dal";
 
 import { UpdatePasswordForm } from "./update-password-form";
 
-export const metadata: Metadata = { title: "Choose a new password · AI Daily" };
+export const metadata: Metadata = { title: "Choose a new password · InshortsAI" };
 
 // Reached from Settings, or from a password-reset email (the link signs the
 // user in first via /auth/confirm).

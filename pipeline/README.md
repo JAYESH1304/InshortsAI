@@ -1,4 +1,4 @@
-# pipeline: AI Daily aggregation engine
+# pipeline: InshortsAI aggregation engine
 
 The Python pipeline that ingests, clusters and generates content. It talks
 only to the Supabase Postgres database and never to the Next.js app. See the
@@ -7,31 +7,31 @@ only to the Supabase Postgres database and never to the Next.js app. See the
 ```bash
 cp .env.example .env      # then fill in values
 uv sync                   # creates .venv and installs dependencies
-uv run ai-daily --help    # list jobs
-uv run ai-daily config    # show loaded config (secrets masked)
-uv run ai-daily db-check  # which database, connectivity, pgvector, migrations
-uv run ai-daily jobs      # recent job runs
+uv run inshortsai --help    # list jobs
+uv run inshortsai config    # show loaded config (secrets masked)
+uv run inshortsai db-check  # which database, connectivity, pgvector, migrations
+uv run inshortsai jobs      # recent job runs
 uv run pytest             # unit tests (integration tests need TEST_DATABASE_URL)
 uv run ruff check .       # lint
 ```
 
 | Command | Job | Status |
 |---|---|---|
-| `ai-daily sources sync` / `sources list` | Apply `sources.toml`; show source health | ✅ Job 6 |
-| `ai-daily ingest` | Fetch articles from sources | ✅ Job 6 |
-| `ai-daily cluster` / `clusters` | Deduplicate and cluster articles; list clusters | ✅ Job 7 |
-| `ai-daily generate` | Generate editorial drafts with Groq | ✅ Job 8 |
+| `inshortsai sources sync` / `sources list` | Apply `sources.toml`; show source health | ✅ Job 6 |
+| `inshortsai ingest` | Fetch articles from sources | ✅ Job 6 |
+| `inshortsai cluster` / `clusters` | Deduplicate and cluster articles; list clusters | ✅ Job 7 |
+| `inshortsai generate` | Generate editorial drafts with Groq | ✅ Job 8 |
 
 ## Ingestion (Job 6)
 
 ```bash
-uv run ai-daily sources sync                 # after editing sources.toml
-uv run ai-daily ingest                       # all active sources
-uv run ai-daily ingest -s techcrunch-ai      # one source (repeatable; may be inactive)
-uv run ai-daily ingest --dry-run             # fetch and show what would be stored; write nothing
-uv run ai-daily ingest --no-extract          # feed data only, skip article pages (fast)
-uv run ai-daily sources list                 # last success, failures, last error per source
-uv run ai-daily jobs                         # run history (counters are in pipeline_jobs.metadata)
+uv run inshortsai sources sync                 # after editing sources.toml
+uv run inshortsai ingest                       # all active sources
+uv run inshortsai ingest -s techcrunch-ai      # one source (repeatable; may be inactive)
+uv run inshortsai ingest --dry-run             # fetch and show what would be stored; write nothing
+uv run inshortsai ingest --no-extract          # feed data only, skip article pages (fast)
+uv run inshortsai sources list                 # last success, failures, last error per source
+uv run inshortsai jobs                         # run history (counters are in pipeline_jobs.metadata)
 ```
 
 **Sources** live in [`sources.toml`](sources.toml), which is reviewed in git. `sources sync` upserts
@@ -79,10 +79,10 @@ To add a new kind of source, implement `Connector.fetch` and register it in
 ## Deduplication and clustering (Job 7)
 
 ```bash
-uv run ai-daily cluster --dry-run -v   # show every decision; save nothing
-uv run ai-daily cluster                # embed and cluster all new articles
-uv run ai-daily cluster --limit 20     # oldest 20 pending articles only
-uv run ai-daily clusters --multi       # stories with more than one source
+uv run inshortsai cluster --dry-run -v   # show every decision; save nothing
+uv run inshortsai cluster                # embed and cluster all new articles
+uv run inshortsai cluster --limit 20     # oldest 20 pending articles only
+uv run inshortsai clusters --multi       # stories with more than one source
 ```
 
 The first run downloads the embedding model (`BAAI/bge-small-en-v1.5`, ~130 MB) into
@@ -145,10 +145,10 @@ as separate drafts, lower `CLUSTER_MERGE_THRESHOLD` a little. If unrelated stori
 ## Draft generation (Job 8)
 
 ```bash
-uv run ai-daily generate --dry-run      # which clusters would be sent, ~tokens each; no API calls
-uv run ai-daily generate                # up to GENERATE_MAX_CLUSTERS_PER_RUN clusters
-uv run ai-daily generate --limit 5
-uv run ai-daily generate -c <cluster-id>   # one cluster, even if old or failed before
+uv run inshortsai generate --dry-run      # which clusters would be sent, ~tokens each; no API calls
+uv run inshortsai generate                # up to GENERATE_MAX_CLUSTERS_PER_RUN clusters
+uv run inshortsai generate --limit 5
+uv run inshortsai generate -c <cluster-id>   # one cluster, even if old or failed before
 ```
 
 You need `GROQ_API_KEY` and `LLM_MODEL` in `.env`. Drafts appear in the reviewer dashboard

@@ -24,14 +24,14 @@ from datetime import timedelta
 from typing import Any
 from uuid import UUID
 
-from ai_daily.cluster.embeddings import Embedder, article_embedding_text, to_pgvector
-from ai_daily.cluster.similarity import Thresholds, decide, title_similarity
-from ai_daily.cluster.store import Candidate, ClusterStore, PendingArticle
-from ai_daily.config import Settings
-from ai_daily.db.connection import Connection
-from ai_daily.db.jobs import track_job
-from ai_daily.ingest.urls import canonicalize_url, is_http_url
-from ai_daily.log import get_logger
+from inshortsai.cluster.embeddings import Embedder, article_embedding_text, to_pgvector
+from inshortsai.cluster.similarity import Thresholds, decide, title_similarity
+from inshortsai.cluster.store import Candidate, ClusterStore, PendingArticle
+from inshortsai.config import Settings
+from inshortsai.db.connection import Connection
+from inshortsai.db.jobs import track_job
+from inshortsai.ingest.urls import canonicalize_url, is_http_url
+from inshortsai.log import get_logger
 
 log = get_logger(__name__)
 
