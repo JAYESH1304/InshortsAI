@@ -335,11 +335,15 @@ export async function createFeedPost(opts: { category: string; importance?: numb
   return { id: post.id as string, headline, cleanup: () => adminRest(`posts?id=eq.${post.id}`, { method: "DELETE" }) };
 }
 
-/** Scroll the feed until it reports the end (the list also loads more on its own as it scrolls). */
+/**
+ * Jump to the end of the feed until it reports the end (each jump also makes the list
+ * load the next page). The feed scrolls inside its own list, one story per screen.
+ */
 export async function scrollFeedToEnd(page: Page) {
+  const list = page.getByRole("list", { name: "News" });
   const end = page.getByText("You're all caught up.");
   await expect(async () => {
-    await page.mouse.wheel(0, 20_000);
+    await list.evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
     await expect(end).toBeVisible({ timeout: 1_000 });
   }).toPass({ timeout: 30_000 });
 }

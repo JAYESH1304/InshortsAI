@@ -17,7 +17,10 @@ export default async function FeedPage({ searchParams }: PageProps<"/">) {
   const page = await getFeedPage({ userId: user.id, categorySlug: active });
 
   return (
-    <div className="flex flex-col gap-5">
+    // Exactly the screen height below the header (3.5rem) and the remaining page padding
+    // (2 x 0.75rem, half of it taken back with -my-3), so the page itself never scrolls; the
+    // feed scrolls one card at a time inside it.
+    <div className="-my-3 flex h-[calc(100dvh-5rem)] min-h-[26rem] flex-col gap-3">
       <h1 className="sr-only">Your AI news feed</h1>
       <CategoryChips categories={categories} active={active} />
       {page.items.length === 0 ? (

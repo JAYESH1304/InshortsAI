@@ -20,13 +20,17 @@ export function CardImage({
   categorySlug,
   categoryName,
   priority = false,
+  fill = false,
 }: {
   src: string | null;
   alt: string;
   categorySlug?: string;
   categoryName?: string;
   priority?: boolean;
+  /** Fill the parent's height (full-screen feed cards) instead of a fixed 16:9 box. */
+  fill?: boolean;
 }) {
+  const box = fill ? "h-full w-full" : "aspect-[16/9] w-full";
   const [failed, setFailed] = useState(false);
 
   if (!src || failed) {
@@ -34,7 +38,7 @@ export function CardImage({
       <div
         role="img"
         aria-label={categoryName ? `${categoryName} illustration` : "InshortsAI illustration"}
-        className={`relative aspect-[16/9] w-full overflow-hidden bg-gradient-to-br ${
+        className={`relative ${box} overflow-hidden bg-gradient-to-br ${
           GRADIENTS[categorySlug ?? ""] ?? "from-zinc-600 to-zinc-900"
         }`}
       >
@@ -56,7 +60,7 @@ export function CardImage({
       decoding="async"
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}
-      className="aspect-[16/9] w-full bg-zinc-100 object-cover dark:bg-zinc-900"
+      className={`${box} bg-zinc-100 object-cover dark:bg-zinc-900`}
     />
   );
 }

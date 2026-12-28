@@ -30,6 +30,50 @@ test.describe("feed", () => {
     expect(new Set(headlines).size).toBe(headlines.length);
   });
 
+  test("shows exactly one story per screen and moves one story at a time", async ({ page, isMobile }) => {
+    await signInOnboardedUser(page);
+    const list = page.getByRole("list", { name: "News" });
+    await expect(cards(page).first()).toBeVisible();
+
+    // The index of the slide the list is snapped to, and how many slides are on screen.
+    const position = () =>
+      list.evaluate((el) => {
+        const box = el.getBoundingClientRect();
+        const slides = [...el.children] as HTMLElement[];
+        const onScreen = slides.filter((s) => {
+          const r = s.getBoundingClientRect();
+          return Math.min(r.bottom, box.bottom) - Math.max(r.top, box.top) > 1;
+        });
+        return {
+          index: slides.findIndex((s) => Math.abs(s.offsetTop - el.scrollTop) < 2),
+          onScreen: onScreen.length,
+          pageScrolls: document.scrollingElement!.scrollHeight > window.innerHeight + 1,
+        };
+      });
+    const expectAt = (index: number) =>
+      expect.poll(position).toEqual({ index, onScreen: 1, pageScrolls: false });
+
+    // The card fits on its screen: nothing inside it is cut off.
+    const first = cards(page).first();
+    await expect(first.getByRole("button", { name: "Share" })).toBeInViewport({ ratio: 1 });
+    await expectAt(0);
+
+    await list.focus();
+    await page.keyboard.press("ArrowDown");
+    await expectAt(1);
+    await page.keyboard.press("ArrowUp");
+    await expectAt(0);
+
+    if (!isMobile) {
+      await list.hover();
+      await page.mouse.wheel(0, 100); // one small mouse-wheel notch still moves a whole story
+      await expectAt(1);
+      await page.waitForTimeout(400); // a new gesture, not the tail of the last one
+      await page.mouse.wheel(0, 5000); // and a huge one moves only one
+      await expectAt(2);
+    }
+  });
+
   test("category feeds are newest first", async ({ page }) => {
     await signInOnboardedUser(page);
     await page.goto("/?category=research");

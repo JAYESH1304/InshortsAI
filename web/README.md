@@ -35,6 +35,13 @@ npm test                          # unit + e2e (local Supabase must be running)
 
 - `/` is the feed: personalised ranking (see below), a category filter (`?category=<slug>`,
   newest first) and infinite scroll ("Load more" works as a fallback).
+- The feed shows **one story per screen**, like a reel. The list scrolls inside its own
+  box with CSS scroll snapping (`snap-mandatory`, `snap-always`), so a swipe moves exactly one
+  story. A mouse-wheel or trackpad gesture also moves one story (a small handler in
+  `feed-list.tsx`), as do the arrow keys and Page Down. The image takes whatever
+  height is left. On short screens (under 740px tall) the headline is smaller, the summary
+  is cut to 6 lines and tags are hidden; the post page always shows everything. "Already
+  seen" and the end of the feed are slides of their own. `/bookmarks` stays a normal list.
 - `/p/<id>` is the post page and the link people share. It needs login. After signing in,
   the reader returns to the same post.
 - `/bookmarks` lists saved posts.
